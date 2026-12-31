@@ -1794,11 +1794,18 @@ By default, the command warns about missing or extra files. Use flags to turn th
 >>> hf cache verify deepseek-ai/DeepSeek-OCR --fail-on-missing-files --fail-on-extra-files
 ```
 
-On success, you will see a summary:
+For example, verifying a cached dataset revision with `--format human` prints a summary like this:
+
+```bash
+>>> hf cache verify lhoestq/demo1 --repo-type dataset --revision 87ecf163bedca9d80598b528940a9c4f99e14c11 --format human
+```
 
 ```text
-✅ Verified 13 file(s) for 'deepseek-ai/DeepSeek-OCR' (model) in ~/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B-Instruct/snapshots/9213176726f574b556790deb65791e0c5aa438b6
-  All checksums match.
+✓ Verified 4 file(s) for dataset 'lhoestq/demo1'. All checksums match.
+  repo_id: lhoestq/demo1
+  repo_type: dataset
+  checked: 4
+  path: ~/.cache/huggingface/hub/datasets--lhoestq--demo1/snapshots/87ecf163bedca9d80598b528940a9c4f99e14c11
 ```
 
 If mismatches are detected, the command prints a detailed list and exits with a non-zero status.
